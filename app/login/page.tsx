@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "@/components/theme-toggle";
 import {
   Zap,
   Mail,
@@ -251,7 +252,10 @@ function LoginForm() {
 
   return (
     <main className="auth-shell">
-      <section className="auth-card">
+      <section className="auth-card" style={{ position: "relative" }}>
+        <div style={{ position: "absolute", top: 20, right: 20 }}>
+          <ThemeToggle />
+        </div>
         <div className="brand-mark">
           <Zap size={24} />
         </div>

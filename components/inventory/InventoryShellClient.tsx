@@ -7,6 +7,7 @@ import {
   FileText, LayoutDashboard, LogOut, Menu, Package,
   Search, Settings, ShoppingCart, Users, Zap
 } from "lucide-react";
+import ThemeToggle from "@/components/theme-toggle";
 
 type Props = {
   user: { email: string; name: string; role: string };
@@ -107,6 +108,7 @@ export default function InventoryShellClient({ user, children }: Props) {
               <Search size={16} />
               <input placeholder="Search anything..." />
             </div>
+            <ThemeToggle />
             <button className="icon-button notification">
               <Bell size={18} /><i />
             </button>

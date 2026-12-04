@@ -210,7 +210,7 @@ export default function ProductListClient({ products: initialProducts, categorie
               const low = isLowStock(p);
               const out = isOutStock(p);
               return (
-                <tr key={p.id} style={out || low ? { background: out ? "#fff6f5" : "#fffdf4" } : undefined}>
+                <tr key={p.id} className={out ? "row-out" : low ? "row-low" : undefined}>
                   <td>
                     <div style={{ fontWeight: 600, fontSize: 13 }}>{p.name}</div>
                     {p.sku && <div className="muted" style={{ fontSize: 11 }}>{p.sku}</div>}
