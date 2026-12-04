@@ -56,7 +56,7 @@ export default function ResetPasswordPage() {
         <div className="brand-mark">
           <Zap size={24} />
         </div>
-        <p className="eyebrow">VOLT DESK &bull; SECURITY</p>
+        <p className="eyebrow">ICON BUILDERS &bull; SECURITY</p>
         <h1>Set new password</h1>
         <p className="muted">
           Choose a secure password with at least 6 characters.

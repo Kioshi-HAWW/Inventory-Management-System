@@ -49,7 +49,7 @@ export default function InventoryShellClient({ user, children }: Props) {
       <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
           <div className="brand-mark small"><Zap size={19} /></div>
-          <div><strong>VoltDesk</strong><span>CONTRACTOR ERP</span></div>
+          <div><strong>Icon Builders</strong><span>CONTRACTOR ERP</span></div>
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav>

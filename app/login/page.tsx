@@ -190,7 +190,7 @@ function LoginForm() {
           <h1>Check your email</h1>
           <p className="muted">
             We sent a verification link to <strong style={{ color: "var(--text)" }}>{email}</strong>.
-            Click the link in the email to activate your VoltDesk account.
+            Click the link in the email to activate your Icon Builders account.
           </p>
 
           <div
@@ -255,7 +255,7 @@ function LoginForm() {
         <div className="brand-mark">
           <Zap size={24} />
         </div>
-        <p className="eyebrow">VOLT DESK &bull; CONTRACTOR ERP</p>
+        <p className="eyebrow">ICON BUILDERS &bull; CONTRACTOR ERP</p>
         <h1>
           {mode === "signin"
             ? "Welcome back"
@@ -414,7 +414,7 @@ function LoginForm() {
           </p>
         ) : (
           <p className="switch-mode">
-            {mode === "signin" ? "New to VoltDesk?" : "Already have an account?"}{" "}
+            {mode === "signin" ? "New to Icon Builders?" : "Already have an account?"}{" "}
             <button
               type="button"
               onClick={() => {
