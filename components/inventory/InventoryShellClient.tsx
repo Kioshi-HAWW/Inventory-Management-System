@@ -1,13 +1,13 @@
 "use client";
-import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "@/components/theme-toggle";
+import { useSidebarDrawer } from "@/components/use-drawer";
 import {
   Bell, BriefcaseBusiness, ChartNoAxesCombined, CircleHelp,
   FileText, LayoutDashboard, LogOut, Menu, Package,
-  Search, Settings, ShoppingCart, Users, Zap
+  Search, Settings, ShoppingCart, Users, X, Zap
 } from "lucide-react";
-import ThemeToggle from "@/components/theme-toggle";
 
 type Props = {
   user: { email: string; name: string; role: string };
@@ -34,11 +34,12 @@ function getBreadcrumb(pathname: string): string {
 }
 
 export default function InventoryShellClient({ user, children }: Props) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const drawer = useSidebarDrawer();
   const router = useRouter();
   const pathname = usePathname();
 
   async function signOut() {
+    drawer.close();
     const supabase = createClient();
     await supabase.auth.signOut();
     router.push("/login");
@@ -47,10 +48,26 @@ export default function InventoryShellClient({ user, children }: Props) {
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
+      {drawer.open && (
+        <div className="sidebar-backdrop" onClick={drawer.close} aria-hidden="true" />
+      )}
+      <aside
+        id="app-sidebar"
+        aria-label="Main navigation"
+        className={`sidebar ${drawer.open ? "open" : ""}`}
+        {...drawer.touchHandlers}
+      >
         <div className="sidebar-brand">
           <div className="brand-mark small"><Zap size={19} /></div>
           <div><strong>Icon Builders</strong><span>CONTRACTOR ERP</span></div>
+          <button
+            type="button"
+            className="sidebar-close icon-button"
+            onClick={drawer.close}
+            aria-label="Close navigation menu"
+          >
+            <X size={18} />
+          </button>
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav>
@@ -65,6 +82,7 @@ export default function InventoryShellClient({ user, children }: Props) {
                 key={item.label}
                 className={`nav-item ${active ? "selected" : ""}`}
                 onClick={() => {
+                  drawer.close();
                   if (item.href) router.push(item.href);
                   else alert(`${item.label} module is in the next development milestone.`);
                 }}
@@ -76,10 +94,16 @@ export default function InventoryShellClient({ user, children }: Props) {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <button className="nav-item" onClick={() => alert("Settings module is coming in the next milestone.")}>
+          <button
+            className="nav-item"
+            onClick={() => {
+              drawer.close();
+              alert("Settings module is coming in the next milestone.");
+            }}
+          >
             <Settings size={18} />Settings
           </button>
-          <button className="nav-item">
+          <button className="nav-item" onClick={drawer.close}>
             <CircleHelp size={18} />Help &amp; support
           </button>
           <div className="profile-mini">
@@ -97,7 +121,14 @@ export default function InventoryShellClient({ user, children }: Props) {
 
       <main className="main-area">
         <header className="topbar">
-          <button className="mobile-menu icon-button" onClick={() => setMobileOpen(!mobileOpen)}>
+          <button
+            type="button"
+            className="mobile-menu icon-button"
+            onClick={drawer.toggle}
+            aria-label="Open navigation menu"
+            aria-expanded={drawer.open}
+            aria-controls="app-sidebar"
+          >
             <Menu />
           </button>
           <div className="breadcrumbs">
@@ -109,7 +140,7 @@ export default function InventoryShellClient({ user, children }: Props) {
               <input placeholder="Search anything..." />
             </div>
             <ThemeToggle />
-            <button className="icon-button notification">
+            <button className="icon-button notification" aria-label="Notifications">
               <Bell size={18} /><i />
             </button>
             <div className="top-avatar">{user.name.slice(0, 1).toUpperCase()}</div>
