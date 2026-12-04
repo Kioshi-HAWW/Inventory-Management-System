@@ -75,7 +75,10 @@ export async function POST(req: NextRequest) {
     const base64Data = fileBuffer.toString('base64');
 
     // 3. AI Vision Extraction
-    const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+    const apiKey =
+      process.env.GEMINI_API_KEY ||
+      process.env.GOOGLE_GEMINI_API_KEY ||
+      process.env.GOOGLE_API_KEY;
 
     if (apiKey) {
       try {
