@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -68,6 +68,18 @@ export default function ProjectDetailClient({
   const [project, setProject] = useState<Project>(initialProject);
   const [materials, setMaterials] = useState<ProjectMaterial[]>(initialMaterials);
   const [transactions, setTransactions] = useState<StockTxn[]>(initialTransactions);
+
+  useEffect(() => {
+    setProject(initialProject);
+  }, [initialProject]);
+
+  useEffect(() => {
+    setMaterials(initialMaterials);
+  }, [initialMaterials]);
+
+  useEffect(() => {
+    setTransactions(initialTransactions);
+  }, [initialTransactions]);
   const [activeTab, setActiveTab] = useState<'materials' | 'ledger' | 'details'>('materials');
 
   // Issue modal state

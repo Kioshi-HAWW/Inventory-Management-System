@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useDeferredValue } from 'react';
+import { useState, useMemo, useDeferredValue, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   Search,
@@ -52,6 +52,10 @@ export default function ProjectsListClient({
   const supabase = createClient();
 
   const [projects, setProjects] = useState<Project[]>(initialProjects);
+
+  useEffect(() => {
+    setProjects(initialProjects);
+  }, [initialProjects]);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [statusFilter, setStatusFilter] = useState<'all' | ProjectStatus>('all');

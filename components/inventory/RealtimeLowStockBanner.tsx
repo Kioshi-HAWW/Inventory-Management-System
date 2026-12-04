@@ -31,15 +31,25 @@ export default function RealtimeLowStockBanner({
           filter: `business_id=eq.${businessId}`,
         },
         (payload) => {
+          if (payload.eventType === "DELETE") {
+            const deletedId = (payload.old as { id?: string })?.id;
+            if (deletedId) {
+              setLowStock((prev) => prev.filter((p) => p.id !== deletedId));
+            }
+            return;
+          }
+
           if (payload.eventType === "UPDATE") {
             const updated = payload.new as LowStockProduct & {
               current_stock: number;
               minimum_stock: number;
+              is_active?: boolean;
             };
 
             setLowStock((prev) => {
               const exists = prev.find((p) => p.id === updated.id);
               const isLow =
+                updated.is_active !== false &&
                 updated.minimum_stock > 0 &&
                 updated.current_stock <= updated.minimum_stock;
 

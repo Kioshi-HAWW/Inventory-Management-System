@@ -17,6 +17,7 @@ export default async function PurchasesPage() {
   const { data: purchases } = await supabase
     .from('purchases')
     .select('id,purchase_number,purchase_date,total_amount,discount_amount,payment_status,notes,created_at,supplier_id,suppliers(name)')
+    .eq('business_id', profile.business_id)
     .order('purchase_date', { ascending: false })
     .limit(200)
 

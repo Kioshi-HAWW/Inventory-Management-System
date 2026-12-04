@@ -39,6 +39,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (profile.role !== 'owner' && profile.role !== 'manager') {
+      return NextResponse.json(
+        { error: 'Permission denied. Only managers and owners can import inventory.' },
+        { status: 403 }
+      );
+    }
+
     // 2. Parse Multipart Form Data
     const formData = await req.formData();
     const file = formData.get('file') as File | null;

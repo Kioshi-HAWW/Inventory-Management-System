@@ -95,7 +95,15 @@ export default function CategoriesClient({ categories: initial, productCounts, u
     setDeleting(true)
     const { error } = await supabase.from('categories').delete().eq('id', deleteTarget.id)
     setDeleting(false)
-    if (error) { setDeleteError(error.message); return }
+    if (error) {
+      if (error.code === '23503') {
+        setDeleteError(`Cannot delete "${deleteTarget.name}" — it is still referenced by existing or archived products.`)
+      } else {
+        setDeleteError(error.message)
+      }
+      setDeleteTarget(null)
+      return
+    }
     setCategories(cs => cs.filter(c => c.id !== deleteTarget.id))
     setDeleteTarget(null)
     setDeleteError('')
