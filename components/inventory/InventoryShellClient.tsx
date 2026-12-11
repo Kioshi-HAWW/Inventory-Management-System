@@ -20,7 +20,7 @@ const nav = [
   { label: "Purchases", icon: ShoppingCart, href: "/dashboard/inventory/purchases" },
   { label: "Projects & work", icon: BriefcaseBusiness, href: "/dashboard/projects" },
   { label: "Customers", icon: Users, href: "/dashboard/customers" },
-  { label: "Invoices", icon: FileText, href: null },
+  { label: "Invoices", icon: FileText, href: "/dashboard/invoices" },
   { label: "Reports", icon: ChartNoAxesCombined, href: null },
 ];
 
@@ -30,6 +30,7 @@ function getBreadcrumb(pathname: string): string {
   if (pathname.startsWith("/dashboard/inventory")) return "Inventory";
   if (pathname.startsWith("/dashboard/projects")) return "Projects & Work";
   if (pathname.startsWith("/dashboard/customers")) return "Customers";
+  if (pathname.startsWith("/dashboard/invoices")) return "Invoices";
   return "Overview";
 }
 

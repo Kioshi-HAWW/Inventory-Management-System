@@ -276,3 +276,29 @@ html, body { overflow-x: hidden; }
   .form-row, .form-row.three, .detail-grid { grid-template-columns: 1fr; }
   .pi-line { grid-template-columns: 1fr 1fr; }
 }
+
+/* Print / Save PDF styles for Final Bills */
+@media print {
+  .sidebar,
+  .topbar,
+  .sidebar-backdrop,
+  .no-print {
+    display: none !important;
+  }
+  .main-area {
+    margin-left: 0 !important;
+  }
+  .content {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .invoice-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

@@ -13,7 +13,7 @@ const nav = [
   { label: "Purchases", icon: ShoppingCart, href: "/dashboard/inventory/purchases", active: false },
   { label: "Projects & work", icon: BriefcaseBusiness, href: "/dashboard/projects", active: false },
   { label: "Customers", icon: Users, href: "/dashboard/customers", active: false },
-  { label: "Invoices", icon: FileText, href: null, active: false },
+  { label: "Invoices", icon: FileText, href: "/dashboard/invoices", active: false },
   { label: "Reports", icon: ChartNoAxesCombined, href: null, active: false }
 ];
 export default function DashboardShell({user,stats,alerts}:Props){
